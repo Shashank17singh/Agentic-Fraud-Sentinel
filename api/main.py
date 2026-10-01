@@ -1,5 +1,4 @@
 # pyrefly: ignore [missing-import]
-import logging
 import os
 import sys
 from typing import Any
@@ -22,9 +21,6 @@ else:
     DATA_DIR = os.path.join(BASE_DIR, "notebooks", "data")
 
 
-
-
-
 from src.agents.graph import build_fraud_graph
 
 app = FastAPI(
@@ -44,6 +40,7 @@ class TransactionRequest(BaseModel):
     """
     Input schema for a transaction prediction request.
     """
+
     transaction_id: str
     features: dict
 
@@ -52,6 +49,7 @@ class PredictionResponse(BaseModel):
     """
     Output schema for a transaction prediction response.
     """
+
     transaction_id: str
     fraud_probability: float
     risk_level: str
@@ -69,7 +67,7 @@ class PredictionResponse(BaseModel):
 def health_check():
     """
     Health check endpoint to verify API availability.
-    
+
     Returns:
         dict: Basic health status and model version.
     """
@@ -92,7 +90,6 @@ def predict(request: TransactionRequest):
         PredictionResponse: Structured fraud decision and explanation.
     """
     try:
-
         feature_row = {col: request.features.get(col, 0) for col in FEATURE_COLS}
 
         initial_state = {
@@ -131,9 +128,7 @@ def predict(request: TransactionRequest):
         raise
 
     except Exception as e:
-        logging.getLogger(__name__).debug("Main operation failed", exc_info=True)
-
-        raise HTTPException(status_code=500, detail=f"Predcition failed: {e!s}")
+        raise HTTPException(status_code=500, detail=f"Predcition failed: {e!s}") from e
 
 
 app.get("/metrics")
@@ -142,7 +137,7 @@ app.get("/metrics")
 def get_metrics():
     """
     Retrieve basic model metadata and performance metrics.
-    
+
     Returns:
         dict: Pre-configured model evaluation metrics.
     """
