@@ -4,9 +4,9 @@ from datetime import datetime
 
 import joblib
 import pandas as pd
+from src.explainibility.shap_explainer import explain_single_prediction
 
 from src.agents.state import FraudDetectionState
-from src.explainibility.shap_explainer import explain_single_prediction
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
