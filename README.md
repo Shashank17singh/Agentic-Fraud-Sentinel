@@ -232,6 +232,19 @@ docker run -p 8000:8000 agentic-fraud-sentinel
 
 The image holds the API and the shipped models. The dashboard is deployed separately on Streamlit Community Cloud and calls the API on Render.
 
+To keep the review queue and paused graph state when replacing a local Docker container, reuse a named volume:
+
+```bash
+docker volume create fraud-review-state
+docker run --rm -p 8000:8000 \
+  --mount source=fraud-review-state,target=/app/state \
+  -e CHECKPOINT_DB_PATH=/app/state/checkpoints.sqlite \
+  -e MONITOR_LOG_PATH=/app/state/monitor.jsonl \
+  agentic-fraud-sentinel
+```
+
+Keep both files on the same persistent volume. The monitor log restores the queue, and SQLite restores the paused graph. CI verifies this by replacing the container and resolving an existing review. Render's free service does not provide persistent storage, so this Docker setup does not give the hosted demo durable state.
+
 ## Limitations
 
 - SHAP adds compute to every prediction, so high-volume use would need the explanations computed in the background.

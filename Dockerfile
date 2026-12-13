@@ -32,7 +32,7 @@ ENV PYTHONUNBUFFERED=1
 
 # Run as a regular user, not root. It owns /app so a log or checkpoint file
 # set through MONITOR_LOG_PATH or CHECKPOINT_DB_PATH can still be written.
-RUN useradd --create-home appuser && chown -R appuser /app
+RUN useradd --create-home appuser && mkdir -p /app/state && chown -R appuser /app
 USER appuser
 
 EXPOSE 8000
