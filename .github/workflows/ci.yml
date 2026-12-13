@@ -33,16 +33,37 @@ jobs:
     - uses: actions/checkout@v4
     - name: Build image
       run: docker build -t agentic-fraud-sentinel .
-    - name: Start the container and call the API
+    - name: Resume an analyst review after a container restart
       run: |
-        docker run -d --name api -p 8000:8000 agentic-fraud-sentinel
-        for i in $(seq 1 60); do
-          curl -sf localhost:8000/health && break
-          sleep 2
-        done
-        curl -sf localhost:8000/health
-        curl -sf -X POST localhost:8000/predict -H 'Content-Type: application/json' -d '{"transaction_id": "ci", "features": {"TransactionAmt": 25}}'
-        curl -sf localhost:8000/stats
+        set -euo pipefail
+        docker volume create fraud-review-state
+
+        start_api() {
+          docker run -d --name api -p 8000:8000 \
+            --mount source=fraud-review-state,target=/app/state \
+            -e CHECKPOINT_DB_PATH=/app/state/checkpoints.sqlite \
+            -e MONITOR_LOG_PATH=/app/state/monitor.jsonl \
+            agentic-fraud-sentinel
+          for i in $(seq 1 60); do
+            curl -sf localhost:8000/health && break
+            sleep 2
+          done
+          curl -sf localhost:8000/health
+        }
+
+        start_api
+        curl -fsS -X POST localhost:8000/predict -H 'Content-Type: application/json' \
+          -d '{"transaction_id":"ci-restart","features":{"TransactionAmt":25}}' \
+          | python3 -c 'import json, sys; assert json.load(sys.stdin)["requires_human"]'
+        docker rm -f api
+
+        start_api
+        curl -fsS localhost:8000/reviews | python3 -c \
+          'import json, sys; assert any(r["transaction_id"] == "ci-restart" for r in json.load(sys.stdin))'
+        curl -fsS -X POST localhost:8000/reviews/ci-restart \
+          -H 'Content-Type: application/json' -d '{"action":"deny","note":"CI restart test"}' \
+          | python3 -c 'import json, sys; data = json.load(sys.stdin); assert data["status"] == "deny"; report = data["final_report"]; assert report["decision"] == "deny"; assert "CI restart test" in report["policy_reasoning"]'
+        curl -fsS localhost:8000/stats
     - name: Container logs
       if: always()
       run: docker logs api || true
