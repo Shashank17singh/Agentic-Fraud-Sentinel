@@ -1,6 +1,8 @@
+import gzip
 import json
 import os
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 
 import pandas as pd
@@ -128,6 +130,16 @@ def evaluate_model(model, X_test, Y_test, threshold=0.5, model_name="model"):
     return results
 
 
+def _results_log():
+    plain = os.path.join(RESULTS_DIR, "model_log.json")
+    if os.path.exists(plain):
+        return plain, open
+    compressed = plain + ".gz"
+    if os.path.exists(compressed):
+        return compressed, gzip.open
+    return plain, open
+
+
 def log_results(results: dict):
     """
     Append evaluation results to a JSON log file.
@@ -140,18 +152,23 @@ def log_results(results: dict):
 
     os.makedirs(RESULTS_DIR, exist_ok=True)
 
-    log_path = os.path.join(RESULTS_DIR, "model_log.json")
-
+    log_path, open_log = _results_log()
     if os.path.exists(log_path):
-        with open(log_path, "r") as f:
+        with open_log(log_path, "rt", encoding="utf-8") as f:
             log = json.load(f)
     else:
         log = []
-
     log.append(results)
 
-    with open(log_path, "w") as f:
-        json.dump(log, f, indent=2)
+    with tempfile.NamedTemporaryFile(dir=RESULTS_DIR, delete=False) as temp:
+        pending = temp.name
+    try:
+        with open_log(pending, "wt", encoding="utf-8") as f:
+            json.dump(log, f, indent=2)
+        os.replace(pending, log_path)
+    finally:
+        if os.path.exists(pending):
+            os.unlink(pending)
 
     print(f"Results logged to {log_path}")
 
@@ -165,13 +182,13 @@ def compare_runs():
     Returns:
         pd.DataFrame or None: The logged results, or None if no log exists.
     """
-    log_path = os.path.join(RESULTS_DIR, "model_log.json")
+    log_path, open_log = _results_log()
 
     if not os.path.exists(log_path):
         print("No runs logged yet")
         return
 
-    with open(log_path, "r") as f:
+    with open_log(log_path, "rt", encoding="utf-8") as f:
         log = json.load(f)
 
     df = pd.DataFrame(log)[
