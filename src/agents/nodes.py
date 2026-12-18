@@ -10,7 +10,11 @@ from src.data.features import prepare_transaction
 from src.data.paths import model_data_dir
 from src.explainability.shap_explainer import build_explainer, explain_single_prediction
 
-MODEL_PATH = model_data_dir(Path(__file__).absolute().parents[2]) / "models" / "xgboost_production.pkl"
+MODEL_PATH = (
+    model_data_dir(Path(__file__).absolute().parents[2])
+    / "models"
+    / "xgboost_production.pkl"
+)
 
 
 print("Loading model bundle...")
