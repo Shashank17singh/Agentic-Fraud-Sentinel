@@ -7,6 +7,7 @@ import sys
 import time
 import uuid
 from typing import Any, Literal
+from pathlib import Path
 
 import joblib
 
@@ -18,22 +19,17 @@ from pydantic import BaseModel, Field
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-if os.path.exists(os.path.join(BASE_DIR, "data", "models", "xgboost_production.pkl")):
-    DATA_DIR = os.path.join(BASE_DIR, "data")
-else:
-    DATA_DIR = os.path.join(BASE_DIR, "notebooks", "data")
-
-
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.checkpoint.sqlite import SqliteSaver
 
 from src.agents.graph import build_fraud_graph
 from src.agents.nodes import report_node
 from src.chat import assistant
+from src.data.paths import model_data_dir
 from src.monitoring import Monitor
 from src.news import classifier as news_classifier
+
+DATA_DIR = model_data_dir(Path(__file__).absolute().parents[1])
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
