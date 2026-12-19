@@ -1,4 +1,5 @@
 # pyrefly: ignore [missing-import]
+import gzip
 import json
 import os
 
@@ -191,9 +192,11 @@ def load_log():
     Returns:
         pd.DataFrame: The logged model metrics.
     """
-    if not os.path.exists(LOG_PATH):
+    path = LOG_PATH if os.path.exists(LOG_PATH) else LOG_PATH + ".gz"
+    if not os.path.exists(path):
         return pd.DataFrame()
-    with open(LOG_PATH, "r") as f:
+    open_log = gzip.open if path.endswith(".gz") else open
+    with open_log(path, "rt", encoding="utf-8") as f:
         data = json.load(f)
     return pd.DataFrame(data)
 

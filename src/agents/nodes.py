@@ -1,21 +1,16 @@
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 
 import joblib
 import pandas as pd
 
 from src.agents.state import FraudDetectionState
+from src.data.paths import model_data_dir
 from src.explainability.shap_explainer import explain_single_prediction
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-if os.path.exists(os.path.join(BASE_DIR, "data", "models", "xgboost_production.pkl")):
-    DATA_DIR = os.path.join(BASE_DIR, "data")
-else:
-    DATA_DIR = os.path.join(BASE_DIR, "notebooks", "data")
-
-
-MODEL_PATH = os.path.join(DATA_DIR, "models", "xgboost_production.pkl")
+DATA_DIR = model_data_dir(Path(__file__).absolute().parents[2])
+MODEL_PATH = DATA_DIR / "models" / "xgboost_production.pkl"
 EXPLAINER_PATH = os.path.join(DATA_DIR, "models", "shap_explainer.pkl")
 
 
