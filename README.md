@@ -5,6 +5,13 @@ Card fraud detection on the IEEE-CIS dataset. An XGBoost model scores each trans
 - API docs: [agentic-fraud-sentinel.onrender.com/docs](https://agentic-fraud-sentinel.onrender.com/docs)
 - Dashboard: [agentic-fraud-sentinel.streamlit.app](https://agentic-fraud-sentinel.streamlit.app/)
 
+## Verified scope and validation
+
+- **Functional / data scope:** The [committed model log](notebooks/data/model_results/model_log.json.gz) records **590,540 IEEE-CIS transactions** and a chronological test set of **118,108** (sum of confusion-matrix entries).
+- **Recorded performance:** The tuned XGBoost validation-threshold run (threshold 0.0958) records **0.8875 ROC-AUC**, **0.5110 PR-AUC**, **54.80% precision**, **47.22% recall**, and F1 **0.5073**. These are held-out offline scores, not live fraud-prevention rates.
+- **Automated validation:** 45 pytest tests passed ([GitHub Actions run, 2026-12-18](https://github.com/Shashank17singh/Agentic-Fraud-Sentinel/actions/runs/50379937231), commit `f98c304`). No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** Model performance is specific to the logged split and chosen threshold. The raw dataset is external; monitoring/replay figures are not a sustained production benchmark.
+
 ## How it works
 
 ```mermaid
