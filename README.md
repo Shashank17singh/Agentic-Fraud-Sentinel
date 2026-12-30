@@ -1,9 +1,25 @@
-# Agentic Fraud Sentinel
+<div align="center">
 
-Card fraud detection on the IEEE-CIS dataset. An XGBoost model scores each transaction, SHAP explains the score, and a LangGraph workflow decides whether to approve it, deny it or send it to a human reviewer. The same API also screens news articles for likely fake content and answers questions about card fraud and fake news from cited sources.
+# Agentic Fraud Sentinel - Multi-Modal Fraud & Deepfake Triage
 
-- API docs: [agentic-fraud-sentinel.onrender.com/docs](https://agentic-fraud-sentinel.onrender.com/docs)
-- Dashboard: [agentic-fraud-sentinel.streamlit.app](https://agentic-fraud-sentinel.streamlit.app/)
+**Card fraud detection on the IEEE-CIS dataset with XGBoost, SHAP explanations, a LangGraph decision workflow, and fake-news screening**
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-ML%20Scoring-00599C?style=for-the-badge&logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agent%20Workflow-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+</div>
+
+---
+
+![Agentic Fraud Sentinel System Architecture](Agentic-Fraud-Sentinel.jpg)
+
+> **Live Deployments:**
+> * **Interactive API Documentation:** [agentic-fraud-sentinel.onrender.com/docs](https://agentic-fraud-sentinel.onrender.com/docs)
+> * **Interactive Streamlit Dashboard:** [agentic-fraud-sentinel.streamlit.app](https://agentic-fraud-sentinel.streamlit.app/)
 
 ## Verified scope and validation
 

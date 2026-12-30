@@ -367,7 +367,7 @@ if st.button("Run fraud check", type="primary"):
 
         else:
             st.error(
-                f"API error: {response.status_code} — "
+                f"API error: {response.status_code} - "
                 f"{response.json().get('detail', 'unknown error')}"
             )
 
@@ -376,7 +376,7 @@ if st.button("Run fraud check", type="primary"):
 
 
 st.divider()
-st.subheader("metric deep dive")
+st.subheader("Metric Deep Dive")
 
 if not df.empty:
     selected_model = st.selectbox(
@@ -405,13 +405,13 @@ if not df.empty:
     with col2:
         st.markdown("**What these numbers mean**")
         st.markdown(f"""
-        - **True Negatives** `{int(row.get("true_negatives", 0)):,}` — 
+        - **True Negatives** `{int(row.get("true_negatives", 0)):,}` - 
           legitimate transactions correctly approved
-        - **False Positives** `{int(row.get("false_positives", 0)):,}` — 
+        - **False Positives** `{int(row.get("false_positives", 0)):,}` - 
           legitimate transactions wrongly flagged
-        - **False Negatives** `{int(row.get("false_negatives", 0)):,}` — 
+        - **False Negatives** `{int(row.get("false_negatives", 0)):,}` - 
           fraud cases missed
-        - **True Positives** `{int(row.get("true_positives", 0)):,}` — 
+        - **True Positives** `{int(row.get("true_positives", 0)):,}` - 
           fraud cases correctly caught
         """)
 

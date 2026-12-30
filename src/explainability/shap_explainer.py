@@ -11,12 +11,12 @@ SHAP_SAMPLE_SIZE = 5000
 
 def build_explainer(model, X_train_sample: pd.DataFrame):
     """
-    Build a TreeExplainer — SHAP's fast path for tree-based models.
+    Build a TreeExplainer - SHAP's fast path for tree-based models.
     XGBoost/LightGBM have exact SHAP values computable in O(TLD) time
     where T=trees, L=leaves, D=depth.
     Much faster than KernelExplainer which approximates via sampling.
 
-    X_train_sample is used to set the background distribution —
+    X_train_sample is used to set the background distribution  - 
     what "baseline" the SHAP values are measured against.
     """
     print("Building TreeExplainer...")
@@ -46,7 +46,7 @@ def get_global_importance(shap_values, feature_names, top_n=20) -> pd.DataFrame:
     """
     Global feature importance = mean absolute SHAP value per feature.
     Mean absolute because we care about magnitude of impact,
-    not direction — a feature that sometimes helps and sometimes
+    not direction - a feature that sometimes helps and sometimes
     hurts is still important.
     """
 
