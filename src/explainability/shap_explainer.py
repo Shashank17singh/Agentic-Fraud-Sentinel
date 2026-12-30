@@ -16,7 +16,7 @@ def build_explainer(model, X_train_sample: pd.DataFrame):
     where T=trees, L=leaves, D=depth.
     Much faster than KernelExplainer which approximates via sampling.
 
-    X_train_sample is used to set the background distribution  - 
+    X_train_sample is used to set the background distribution  -
     what "baseline" the SHAP values are measured against.
     """
     print("Building TreeExplainer...")
