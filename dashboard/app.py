@@ -15,6 +15,8 @@ st.set_page_config(page_title="Agentic-Fraud-Sentinel", layout="wide")
 
 CUSTOM_CSS = """
 <style>
+[data-testid="stMainBlockContainer"] { padding-top: 3.75rem; padding-bottom: 1rem; }
+[data-testid="stMainBlockContainer"] h1 { padding-top: 0.5rem; }
 /* Hallmark · checked: 2026-10-31 · genre: modern-minimal (inferred)
  * fixed: 20 tokens lifted, focus, motion and states added · structural: left for the owner, see the audit
  * built: the project · redesign: polish · v2.0.0 */
@@ -168,7 +170,7 @@ textarea:disabled {
 }
 </style>
 """
-st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+st.html(CUSTOM_CSS)
 
 st.title("Agentic-Fraud-Sentinel Dashboard")
 st.markdown("Real-time monitoring of the multi-agent fraud detection system")
