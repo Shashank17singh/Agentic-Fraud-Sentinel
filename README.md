@@ -98,7 +98,7 @@ The same run compared imbalance handling and model families, each at a 0.5 cutof
 
 SMOTE beats class weighting on both AUC scores, and LightGBM is level with XGBoost, so the shipped model stays XGBoost with SMOTE. The previous model, trained without the time-since-previous feature, scored 0.8974 AUC-ROC and 0.5174 AUC-PR on the same test set, a little higher; this one has a slightly higher F1 at its threshold (0.5073 against 0.5063).
 
-Every row is scored once on the newest 20% of transactions (118,108 rows). Imputation, frequency maps, tuning and the threshold use training data only, and the newest 20% of the training period is held out as validation before SMOTE. [`notebooks/colab_retrain.ipynb`](notebooks/colab_retrain.ipynb) reproduces the run, and each run is logged in [`model_log.json`](notebooks/data/model_results/model_log.json).
+Every row is scored once on the newest 20% of transactions (118,108 rows). Imputation, frequency maps, tuning and the threshold use training data only, and the newest 20% of the training period is held out as validation before SMOTE. [`notebooks/colab_retrain.ipynb`](notebooks/colab_retrain.ipynb) reproduces the run, and each run is logged in [`model_log.json`](notebooks/data/model_results/model_log.json.gz).
 
 From the data and the model:
 
